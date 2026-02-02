@@ -8,6 +8,7 @@ and combine them into a single PDF.
 import os
 import uuid
 import shutil
+import tempfile
 from pathlib import Path
 from datetime import datetime, timedelta
 
@@ -27,8 +28,8 @@ from utils.converters import get_supported_extensions
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
 
-# Configuration
-UPLOAD_FOLDER = Path(__file__).parent / 'uploads'
+# Configuration - use system temp directory for cloud compatibility
+UPLOAD_FOLDER = Path(tempfile.gettempdir()) / 'document-combiner-uploads'
 ALLOWED_EXTENSIONS = {ext.lstrip('.') for ext in get_supported_extensions()}
 MAX_CONTENT_LENGTH = 50 * 1024 * 1024  # 50 MB max total upload size
 
