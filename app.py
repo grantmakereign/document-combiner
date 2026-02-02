@@ -201,6 +201,9 @@ def combine():
     except ValueError as e:
         return jsonify({'error': str(e)}), 400
     except Exception as e:
+        import traceback
+        print(f"Combine error: {str(e)}")
+        print(traceback.format_exc())
         return jsonify({'error': f'Failed to combine documents: {str(e)}'}), 500
 
 
